@@ -55,9 +55,57 @@
 <body>
     <div id="maincontent">
 
-        <h2>Darma is a simple unintrusive productivity buddy.</h2>
+        <img src="static/favicon.png" alt="Darma">
 
+        <h2>Darma is your productivity buddy.</h2>
 
+        <p>Darma emails you in the morning on weekdays to ask what you will to accomplish today.</p>
+
+        <p>Darma may check in if you don't reply.</p>
+
+        <p>Darma will ask if you've accomplished your goal at the end of the day.</p>
+
+        <p>Please make Darma happy.</p>
+
+        <form>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email">
+            <input type="submit">
+        </form>
+
+        <div id="message"></div>
+
+        <noscript>
+            <div style="color: #b34848;">
+                <br></br>
+                <p>Darma can't do his job without JavaScript enabled.</p>
+                <p>Darma needs JavaScript to detect your timezone so he knows when to email you.</p>
+            </div>
+        </noscript>
 </body>
+
+<script>
+    // Get user's timezone on form submit (so that Darma can email the user at the correct time).
+    document.addEventListener('DOMContentLoaded', function () {
+        const form = document.querySelector('form');
+        const messageDiv = document.querySelector('#message');
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            const formData = new FormData(form);
+            formData.append('timezone', timezone);
+
+            fetch('/help', {
+                method: 'POST',
+                body: formData,
+            })
+                .then(response => response.text())
+                .then(html => { messageDiv.innerHTML = html })
+        });
+    });
+</script>
+
 
 </html>

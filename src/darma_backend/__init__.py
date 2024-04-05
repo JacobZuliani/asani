@@ -5,8 +5,9 @@ from time import time
 import pytz
 from google.cloud import firestore, logging
 from fastapi import FastAPI, Depends, Request
-from starlette.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
+
 
 TZ = pytz.timezone("America/New_York")
 PROJECT_ID = "darma-prod"  # if os.environ.get("IN_PRODUCTION") == "True" else "darma-test"
@@ -33,12 +34,8 @@ from darma_backend.endpoints.website import router as website_router
 
 
 application = FastAPI(docs_url=None, redoc_url=None)
+application.mount("/static", StaticFiles(directory="src/darma_backend/static"), name="static")
 application.include_router(website_router, dependencies=[Depends(log_uncaught_exceptions)])
-
-
-@application.get("/favicon.ico")
-async def get_favicon():
-    return FileResponse("src/darma_backend/static/favicon.png", media_type="image/png")
 
 
 @application.middleware("http")
