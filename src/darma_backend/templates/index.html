@@ -27,22 +27,23 @@
             line-height: 1.4;
             font-size: 16px;
             padding: 0 25px;
-            margin: 25px auto;
-            max-width: 650px;
+            max-width: 38em;
+            margin: 15 auto;
+            margin-top: 70px;
         }
 
         ul {
             margin-top: 0px;
         }
 
-        #maincontent {
-            max-width: 38em;
-            margin: 15 auto;
-            margin-top: 70px;
-        }
-
         h2 {
             margin-bottom: 0px;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 12px;
+            font-size: 0.8rem;
         }
     </style>
 
@@ -53,42 +54,46 @@
 
 
 <body>
-    <div id="maincontent">
 
-        <img src="static/favicon.png" alt="Darma">
+    <img id="darma" src="static/darma_side.png" alt="Darma">
 
-        <h2>Darma is your productivity buddy.</h2>
+    <h2>Darma is your productivity buddy.</h2>
 
-        <p>Darma emails you in the morning on weekdays to ask what you will to accomplish today.</p>
+    <p>Darma emails you in the morning on weekdays to ask what you will to accomplish today.</p>
 
-        <p>Darma may check in if you don't reply.</p>
+    <p>Darma may check in if you don't reply.</p>
 
-        <p>Darma will ask if you've accomplished your goal at the end of the day.</p>
+    <p>Darma will ask if you've accomplished your goal at the end of the day.</p>
 
-        <p>Please make Darma happy.</p>
+    <p>Please make Darma happy.</p>
 
-        <form>
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email">
-            <input type="submit">
-        </form>
+    <form>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email">
+        <input type="submit" value="Submit">
+    </form>
 
-        <div id="message"></div>
+    <div id="submit_message"></div>
 
-        <noscript>
-            <div style="color: #b34848;">
-                <br></br>
-                <p>Darma can't do his job without JavaScript enabled.</p>
-                <p>Darma needs JavaScript to detect your timezone so he knows when to email you.</p>
-            </div>
-        </noscript>
+    <noscript>
+        <div style="color: #b34848;">
+            <br></br>
+            <p>Darma can't do his job without JavaScript enabled.</p>
+            <p>Darma needs JavaScript to detect your timezone so he knows when to email you.</p>
+        </div>
+    </noscript>
+
 </body>
+<footer class="footer">
+    <a href="/privacy">Privacy</a>
+</footer>
 
 <script>
     // Get user's timezone on form submit (so that Darma can email the user at the correct time).
     document.addEventListener('DOMContentLoaded', function () {
         const form = document.querySelector('form');
-        const messageDiv = document.querySelector('#message');
+        const messageDiv = document.getElementById('submit_message');
+        const darmaImage = document.getElementById('darma');
 
         form.addEventListener('submit', function (event) {
             event.preventDefault();
@@ -101,8 +106,18 @@
                 method: 'POST',
                 body: formData,
             })
-                .then(response => response.text())
-                .then(html => { messageDiv.innerHTML = html })
+                .then(response => {
+                    if (response.ok) {
+                        return response.text();
+                    } else {
+                        return `<p>Something unexpected happened. Darma is confused.</p>
+                                <p>Someone has been notified and this will be fixed.</p>`;
+                    }
+                })
+                .then(html => {
+                    messageDiv.innerHTML = html
+                    darmaImage.src = "static/darma_front.png";
+                })
         });
     });
 </script>
