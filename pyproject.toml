@@ -1,9 +1,9 @@
 [tool.poetry]
-name = "darma_backend"
+name = "asani_backend"
 version = "0.1.0"
 description = ""
 authors = ["Jacob Zuliani <jake@burla.dev>"]
-packages = [{include = "darma_backend", from = "src"}]
+packages = [{include = "asani_backend", from = "src"}]
 
 [tool.poetry.dependencies]
 python = "^3.11"

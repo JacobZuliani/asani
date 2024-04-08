@@ -30,4 +30,4 @@ RUN poetry install --sync
 ENV PYTHONDONTWRITEBYTECODE 1
 
 ENV IN_PRODUCTION True
-ENTRYPOINT poetry run uvicorn darma_backend:application --host 0.0.0.0 --port 8080
+ENTRYPOINT poetry run uvicorn asani_backend:application --host 0.0.0.0 --port 8080

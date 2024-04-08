@@ -1,27 +1,27 @@
 <html>
 
 <head>
-    <title>Darma</title>
+    <title>Asani</title>
     <meta name="description" content="simple accountability buddy">
 
     <!-- Facebook Meta Tags -->
-    <meta property="og:url" content="https://www.darma.help">
+    <meta property="og:url" content="https://www.asani.help">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Darma">
+    <meta property="og:title" content="Asani">
     <meta property="og:description" content="simple accountability buddy">
 
     <!-- Twitter Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta property="twitter:domain" content="darma.help">
-    <meta property="twitter:url" content="https://www.darma.help">
-    <meta name="twitter:title" content="Darma">
+    <meta property="twitter:domain" content="asani.help">
+    <meta property="twitter:url" content="https://www.asani.help">
+    <meta name="twitter:title" content="Asani">
     <meta name="twitter:description" content="simple accountability buddy">
 
 
     <meta name="description" content="simple accountability buddy">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script defer data-domain="darma.help" src="https://plausible.io/js/script.js"></script>
-    <link rel="canonical" href="https://www.darma.help">
+    <script defer data-domain="asani.help" src="https://plausible.io/js/script.js"></script>
+    <link rel="canonical" href="https://www.asani.help">
     <style>
         body {
             line-height: 1.4;
@@ -49,23 +49,23 @@
 
 
 
-    <title>Darma</title>
+    <title>Asani</title>
 </head>
 
 
 <body>
 
-    <img id="darma" src="static/darma_side.png" alt="Darma">
+    <img id="asani" src="static/asani_side.png" alt="Asani">
 
-    <h2>Darma is your productivity buddy.</h2>
+    <h2>Asani is your productivity buddy.</h2>
 
-    <p>Darma emails you in the morning on weekdays to ask what you will to accomplish today.</p>
+    <p>Asani emails you in the morning on weekdays to ask what you will to accomplish today.</p>
 
-    <p>Darma may check in if you don't reply.</p>
+    <p>Asani may check in if you don't reply.</p>
 
-    <p>Darma will ask if you've accomplished your goal at the end of the day.</p>
+    <p>Asani will ask if you've accomplished your goal at the end of the day.</p>
 
-    <p>Please make Darma happy.</p>
+    <p>Please make Asani happy.</p>
 
     <form>
         <label for="email">Email:</label>
@@ -78,8 +78,8 @@
     <noscript>
         <div style="color: #b34848;">
             <br></br>
-            <p>Darma can't do his job without JavaScript enabled.</p>
-            <p>Darma needs JavaScript to detect your timezone so he knows when to email you.</p>
+            <p>Asani can't do his job without JavaScript enabled.</p>
+            <p>Asani needs JavaScript to detect your timezone so he knows when to email you.</p>
         </div>
     </noscript>
 
@@ -89,11 +89,11 @@
 </footer>
 
 <script>
-    // Get user's timezone on form submit (so that Darma can email the user at the correct time).
+    // Get user's timezone on form submit (so that Asani can email the user at the correct time).
     document.addEventListener('DOMContentLoaded', function () {
         const form = document.querySelector('form');
         const messageDiv = document.getElementById('submit_message');
-        const darmaImage = document.getElementById('darma');
+        const asaniImage = document.getElementById('asani');
 
         form.addEventListener('submit', function (event) {
             event.preventDefault();
@@ -108,16 +108,14 @@
             })
                 .then(response => {
                     if (response.ok) {
+                        asaniImage.src = "static/asani_front.png";
                         return response.text();
                     } else {
-                        return `<p>Something unexpected happened. Darma is confused.</p>
+                        return `<p>Something unexpected happened. Asani is confused.</p>
                                 <p>Someone has been notified and this will be fixed.</p>`;
                     }
                 })
-                .then(html => {
-                    messageDiv.innerHTML = html
-                    darmaImage.src = "static/darma_front.png";
-                })
+                .then(html => { messageDiv.innerHTML = html })
         });
     });
 </script>
