@@ -33,7 +33,7 @@ deploy-test:
 	--timeout 30 \
 	--allow-unauthenticated
 
-deploy-prod:
+deploy-test-image-to-prod:
 	set -e; \
 	IMAGE_TAG=$$( \
 		gcloud artifacts tags list \
@@ -42,23 +42,8 @@ deploy-prod:
 			--repository=asani-backend \
 			2>&1 | grep -Eo '^[0-9]+' | sort -n | tail -n 1 \
 	); \
-	NEW_IMAGE_TAG=$$(($${IMAGE_TAG} + 1)); \
 	IMAGE_NAME=$$( echo \
-		us-docker.pkg.dev/asani-help-test/asani-backend/asani:$${NEW_IMAGE_TAG} \
-	); \
-	gcloud builds submit --tag $${IMAGE_NAME}; \
-	echo "Successfully built Docker Image:"; \
-	echo "$${IMAGE_NAME}"; \
-	echo "";
-	IMAGE_TAG=$$( \
-		gcloud artifacts tags list \
-			--package=asani \
-			--location=us \
-			--repository=asani-backend \
-			2>&1 | grep -Eo '^[0-9]+' | sort -n | tail -n 1 \
-	); \
-	IMAGE_NAME=$$( echo \
-		us-docker.pkg.dev/asani-help-prod/asani-backend/asani:$${IMAGE_TAG} \
+		us-docker.pkg.dev/asani-help-test/asani-backend/asani:$${IMAGE_TAG} \
 	); \
 	gcloud run deploy asani \
 	--image=$${IMAGE_NAME} \

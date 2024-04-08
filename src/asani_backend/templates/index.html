@@ -59,17 +59,17 @@
 
     <h2>Asani is your productivity buddy.</h2>
 
-    <p>Asani emails you in the morning on weekdays to ask what you will to accomplish today.</p>
+    <p>Asani emails you in the morning on weekdays to ask what you will accomplish.</p>
 
-    <p>Asani may check in if you don't reply.</p>
+    <p>Asani recommends focusing on just one task per day.</p>
 
-    <p>Asani will ask if you've accomplished your goal at the end of the day.</p>
+    <p>Asani will check in at the end of the day, or earlier if you don't reply.</p>
 
     <p>Please make Asani happy.</p>
 
     <form>
         <label for="email">Email:</label>
-        <input type="email" id="email" name="email">
+        <input type="email" id="email" name="email" required>
         <input type="submit" value="Submit">
     </form>
 
@@ -108,7 +108,6 @@
             })
                 .then(response => {
                     if (response.ok) {
-                        asaniImage.src = "static/asani_front.png";
                         return response.text();
                     } else {
                         return `<p>Something unexpected happened. Asani is confused.</p>

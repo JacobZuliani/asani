@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 
 import pytz
-from google.cloud.firestore import FieldFilter
+from google.cloud.firestore import SERVER_TIMESTAMP, ArrayUnion, FieldFilter
 from fastapi import APIRouter, Request, Form, Depends
 from fastapi.templating import Jinja2Templates
 from fastapi.responses import HTMLResponse
@@ -22,26 +22,27 @@ def home(request: Request):
 
 @router.post("/help")
 def help(request: Request, email: str = Form(...), timezone: str = Form(...), db=Depends(get_db)):
-
     user = db.collection("users").where(filter=FieldFilter("email", "==", email)).get()
 
-    print("\n\n")
-    print("HERE!")
-    print(user)
-    print(type(user))
-    print("\n\n")
-
     if user:
-        user[0].update({"timezone": timezone})
+        # update existing user
+        user_info = user[0].to_dict()
+        user_info = dict(timezone=user_info.get("timezone"), updated_at=user_info.get("updated_at"))
+        new_user_info = dict(timezone=timezone, updated_at=SERVER_TIMESTAMP)
+        user[0].reference.update({**new_user_info, "history": ArrayUnion([user_info])})
 
-        message = f"User: `{email}` submitted their email again."
-        send_slack_message(request, message=f"User: {email} submitted their email again")
+        send_slack_message(request, message=f"Some Asani user submitted their email again.")
     else:
+        # create new user
+        user = {"email": email, "timezone": timezone, "timestamp": SERVER_TIMESTAMP}
         db.collection("users").document().set({"email": email, "timezone": timezone})
+
+        num_users = db.collection("users").count().get()[0][0].value
+        send_slack_message(request, message=f"New Asani user. Total = {num_users}")
 
     current_time = datetime.now(pytz.timezone(timezone))
     tomorrow = current_time + timedelta(days=1)
     tomorrow_is_a_weekday = tomorrow.weekday() < 5  # weekday or weekend?
     email_day = "on Monday" if not tomorrow_is_a_weekday else "tomorrow"
 
-    return HTMLResponse(f"<p>Asani is Happy.</p>\n<p>Asani will email you {email_day}.</p>")
+    return HTMLResponse(f"<p>I think Asani sent you an email.</p>")

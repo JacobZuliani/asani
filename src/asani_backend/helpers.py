@@ -32,16 +32,15 @@ def _make_serializeable(obj):
     """
     Recursively traverses a nested dict swapping any:
       - tuple -> list
-      - bytes -> str
+      - !dict or !list or !str -> str
     """
     if isinstance(obj, tuple) or isinstance(obj, list):
         return [_make_serializeable(item) for item in obj]
     elif isinstance(obj, dict):
         return {key: _make_serializeable(value) for key, value in obj.items()}
-    elif isinstance(obj, bytes):
+    elif not (isinstance(obj, dict) or isinstance(obj, list) or isinstance(obj, str)):
         return str(obj)
     else:
-        print(type(obj))
         return obj
 
 
@@ -61,16 +60,9 @@ def _loggable_request(request: Request):
         "method": request.method,
     }
     # google cloud logging won't log tuples or bytes objects.
-    request_dict = _make_serializeable(request_dict)
-
-    from pprint import pprint
-
-    pprint(request_dict)
-
-    return request_dict
+    return _make_serializeable(request_dict)
 
 
 def log(request: Request, message: str, severity="DEBUG", **kw):
     struct = dict(message=message, request=_loggable_request(request), **kw)
     GCL_CLIENT.log_struct(struct, severity=severity)
-    print(f"{severity}: {struct}")
