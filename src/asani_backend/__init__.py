@@ -1,3 +1,4 @@
+import os
 import sys
 import traceback
 from time import time
@@ -13,7 +14,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 
 TZ = pytz.timezone("America/New_York")
-PROJECT_ID = "asani-prod"  # if os.environ.get("IN_PRODUCTION") == "True" else "asani-test"
+PROJECT_ID = "asani-help-prod" if os.environ.get("IN_PRODUCTION") == "True" else "asani-help-test"
 
 # reduces number of instances / saves across some requests as opposed to using Depends
 GCL_CLIENT = logging.Client().logger("asani_backend")

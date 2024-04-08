@@ -1,10 +1,8 @@
 import sys
-import json
 import traceback
 
 import slack_sdk
 from fastapi import Request
-from fastapi.encoders import jsonable_encoder
 from google.cloud.secretmanager import SecretManagerServiceClient
 
 from asani_backend import PROJECT_ID, GCL_CLIENT
